@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司介绍 - MarkYeye Culture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tilt+Warp&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #000;
+        }
+        
+        /* 顶部标语区域 */
+        .top-slogan {
+            background-color: #222;
+            color: #ccc;
+            padding: 10px 0;
+            font-size: 14px;
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+        }
+        
+        .top-slogan-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+        
+        .top-slogan-text {
+            display: inline-block;
+            padding: 0 100px;
+        }
+        
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        /* 导航栏 */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.1s ease-out;
+            position: absolute;
+            left: 0;
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .nav-buttons {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            padding: 13.5px 24px;
+            border-radius: 997px;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            transition: transform 0.2s ease;
+            white-space: nowrap;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .nav-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn-home {
+            background-color: #ff6600;
+        }
+        
+        .btn-products {
+            background-color: #4CAF50;
+        }
+        
+        .btn-company {
+            background-color: #5B9BD5;
+        }
+        
+        /* 公司介绍区域 */
+        .company-intro {
+            padding: 120px 40px 60px;
+            background-color: #000;
+        }
+        
+        .company-title {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 120px;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 80px;
+            white-space: nowrap;
+        }
+        
+        .company-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .company-image {
+            width: 625px;
+            aspect-ratio: 1;
+            background-image: url('images/公司.jpg');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .company-text {
+            color: #fff;
+        }
+        
+        .company-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .company-text p:first-child {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        
+        /* 标语区域 - 橘色便签 */
+        .slogan {
+            position: relative;
+            height: 724px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .slogan::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/图片12.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.5;
+            z-index: 1;
+        }
+        
+        .slogan-note {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            background-color: #ff9933;
+            padding: 60px 80px;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .slogan-note::before,
+        .slogan-note::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50px;
+        }
+        
+        .slogan-note::before {
+            left: 0;
+            border-right: 2px dashed #000;
+        }
+        
+        .slogan-note::after {
+            right: 0;
+            border-left: 2px dashed #000;
+        }
+        
+        .note-hole {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #000;
+            border-radius: 50%;
+        }
+        
+        .note-hole.left-1 { top: 60px; left: 15px; }
+        .note-hole.left-2 { top: 50%; left: 15px; transform: translateY(-50%); }
+        .note-hole.left-3 { bottom: 60px; left: 15px; }
+        .note-hole.right-1 { top: 60px; right: 15px; }
+        .note-hole.right-2 { top: 50%; right: 15px; transform: translateY(-50%); }
+        .note-hole.right-3 { bottom: 60px; right: 15px; }
+        
+        .slogan h2 {
+            font-size: 60px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .slogan-subtitle {
+            font-size: 18px;
+            color: #000;
+            margin-bottom: 30px;
+        }
+        
+        .slogan button {
+            background-color: #000;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #111;
+            color: #fff;
+            padding: 80px 40px 40px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .footer-left {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .footer-logo {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 120px;
+            font-weight: bold;
+            color: #fff;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        
+        .footer-nav {
+            display: flex;
+            gap: 80px;
+        }
+        
+        .footer-nav-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .footer-nav-header {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 24px;
+            color: #fff;
+            padding: 8px 20px;
+            border: 2px solid #fff;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 20px;
+            white-space: nowrap;
+        }
+        
+        .footer-nav-link {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 28px;
+            color: #ccc;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        
+        .footer-nav-link:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+        
+        .footer-copyright {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 14px;
+            color: #666;
+            text-align: left;
+            white-space: nowrap;
+        }
+        
+        /* 自适应 */
+        @media (max-width: 768px) {
+            .company-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-slogan">
+        <div class="top-slogan-content">
+            <span class="top-slogan-text">实验并不难，难在数据的真实。愿所有科研工作者保持初心，给人类一个真实的生物世界</span>
+            <span class="top-slogan-text">实验并不难，难在数据的真实。愿所有科研工作者保持初心，给人类一个真实的生物世界</span>
+        </div>
+    </div>
+    
+    <div class="nav-container">
+        <div class="logo" id="nav-logo">
+            <img src="images/logo.png" alt="Logo">
+        </div>
+        
+        <div class="nav-buttons">
+            <a href="index.html" class="nav-btn btn-home">主页</a>
+            <a href="products.html" class="nav-btn btn-products">产品信息</a>
+            <button class="nav-btn btn-company">公司</button>
+        </div>
+    </div>
+    
+    <section class="company-intro">
+        <h1 class="company-title">公司介绍</h1>
+        
+        <div class="company-content">
+            <div class="company-image"></div>
+            <div class="company-text">
+                <p>马克耶耶文化有限公司</p>
+                <p>我们是一家专注于科研实验用品设计与生产的公司，致力于为科研工作者提供优质、创新的实验用品。我们相信，好的设计可以让科研工作更加高效、更加愉快。我们的产品不仅实用，更具有美学价值。</p>
+                <p>我们的愿景是：让每一个实验都真实可靠，让每一个实验室都充满创意和乐趣。</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="slogan">
+        <div class="slogan-note">
+            <div class="note-hole left-1"></div>
+            <div class="note-hole left-2"></div>
+            <div class="note-hole left-3"></div>
+            <div class="note-hole right-1"></div>
+            <div class="note-hole right-2"></div>
+            <div class="note-hole right-3"></div>
+            
+            <h2>不只有实验 还有生活</h2>
+            <p class="slogan-subtitle">孵育盒用不上了，可以用来装饰品</p>
+            <button>支持我们</button>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-left">
+                <div class="footer-logo">MarkYeye<br>Culture</div>
+                <div class="footer-copyright">©2026 JIXINYUE</div>
+            </div>
+            <div class="footer-nav">
+                <div class="footer-nav-column">
+                    <span class="footer-nav-header">链接</span>
+                    <a href="index.html" class="footer-nav-link">首页</a>
+                    <a href="products.html" class="footer-nav-link">产品信息</a>
+                    <a href="#" class="footer-nav-link">公司</a>
+                </div>
+                <div class="footer-nav-column">
+                    <span class="footer-nav-header">可联系</span>
+                    <a href="#" class="footer-nav-link">抖音</a>
+                    <a href="#" class="footer-nav-link">小红书</a>
+                    <a href="#" class="footer-nav-link">拼多多</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        const logo = document.getElementById('nav-logo');
+        let lastScrollY = 0;
+        
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            const rotation = currentScrollY * 0.1;
+            logo.style.transform = `rotate(${rotation}deg)`;
+            lastScrollY = currentScrollY;
+        });
+        
+        function updateNavigationPosition() {
+            const marquee = document.querySelector('.top-slogan');
+            const navContainer = document.querySelector('.nav-container');
+            
+            if (marquee && navContainer) {
+                const marqueeHeight = marquee.offsetHeight;
+                const baseWidth = 1280;
+                const currentWidth = window.innerWidth;
+                const scale = currentWidth / baseWidth;
+                
+                navContainer.style.top = `${marqueeHeight + 20 * scale}px`;
+            }
+        }
+        
+        function updateNavScale() {
+            const baseWidth = 1280;
+            const currentWidth = window.innerWidth;
+            const scale = currentWidth / baseWidth;
+            
+            const logo = document.querySelector('.logo');
+            if (logo) {
+                logo.style.width = `${50 * scale}px`;
+                logo.style.height = `${50 * scale}px`;
+            }
+            
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.style.fontSize = `${20 * scale}px`;
+                btn.style.padding = `${13.5 * scale}px ${24 * scale}px`;
+                btn.style.borderRadius = '997px';
+            });
+            
+            const navContainer = document.querySelector('.nav-container');
+            if (navContainer) {
+                navContainer.style.left = `${20 * scale}px`;
+                navContainer.style.right = `${20 * scale}px`;
+            }
+        }
+        
+        function updateCompanyScale() {
+            const baseWidth = 1280;
+            const currentWidth = window.innerWidth;
+            const scale = currentWidth / baseWidth;
+            
+            const companyTitle = document.querySelector('.company-title');
+            if (companyTitle) {
+                companyTitle.style.fontSize = `${80 * scale}px`;
+            }
+            
+            const companyImage = document.querySelector('.company-image');
+            if (companyImage) {
+                companyImage.style.width = `${625 * scale}px`;
+            }
+            
+            const companyText = document.querySelectorAll('.company-text p');
+            companyText.forEach((p, index) => {
+                if (index === 0) {
+                    p.style.fontSize = `${24 * scale}px`;
+                } else {
+                    p.style.fontSize = `${18 * scale}px`;
+                }
+            });
+            
+            const sloganNote = document.querySelector('.slogan-note');
+            if (sloganNote) {
+                sloganNote.style.padding = `${60 * scale}px ${80 * scale}px`;
+            }
+            
+            const sloganH2 = document.querySelector('.slogan h2');
+            if (sloganH2) {
+                sloganH2.style.fontSize = `${60 * scale}px`;
+            }
+            
+            const sloganSubtitle = document.querySelector('.slogan-subtitle');
+            if (sloganSubtitle) {
+                sloganSubtitle.style.fontSize = `${18 * scale}px`;
+            }
+            
+            const sloganBtn = document.querySelector('.slogan button');
+            if (sloganBtn) {
+                sloganBtn.style.padding = `${15 * scale}px ${40 * scale}px`;
+                sloganBtn.style.fontSize = `${18 * scale}px`;
+            }
+        }
+        
+        function updateFooterScale() {
+            const baseWidth = 1280;
+            const currentWidth = window.innerWidth;
+            const scale = currentWidth / baseWidth;
+            
+            const footerLogo = document.querySelector('.footer-logo');
+            if (footerLogo) {
+                footerLogo.style.fontSize = `${120 * scale}px`;
+            }
+            
+            const footerHeaders = document.querySelectorAll('.footer-nav-header');
+            footerHeaders.forEach(header => {
+                header.style.fontSize = `${24 * scale}px`;
+                header.style.padding = `${8 * scale}px ${20 * scale}px`;
+            });
+            
+            const footerLinks = document.querySelectorAll('.footer-nav-link');
+            footerLinks.forEach(link => {
+                link.style.fontSize = `${28 * scale}px`;
+            });
+            
+            const footerCopyright = document.querySelector('.footer-copyright');
+            if (footerCopyright) {
+                footerCopyright.style.fontSize = `${14 * scale}px`;
+            }
+        }
+        
+        window.addEventListener('load', () => {
+            updateNavScale();
+            updateNavigationPosition();
+            updateCompanyScale();
+            updateFooterScale();
+        });
+        window.addEventListener('resize', () => {
+            updateNavScale();
+            updateNavigationPosition();
+            updateCompanyScale();
+            updateFooterScale();
+        });
+    </script>
+</body>
+</html>

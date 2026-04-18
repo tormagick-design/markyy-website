@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="马克耶耶文化 - 专注于科研实验用品设计与生产，提供优质、创新的实验用品。双层wb抗体孵育盒，一盒双用，重塑实验灵活性。">
+    <meta name="keywords" content="抗体孵育盒, Western Blot, 实验用品, 科研耗材, 马克耶耶, 双层孵育盒">
+    <meta name="author" content="马克耶耶文化">
+    <meta property="og:title" content="MarkYeye Culture - 马克耶耶文化">
+    <meta property="og:description" content="专注于科研实验用品设计与生产，提供优质、创新的实验用品。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/公司.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>马克耶耶文化 - 实验用品设计与生产 | MarkYeye Culture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tilt+Warp&display=swap" rel="stylesheet">
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #000;
+        }
+        
+        /* 顶部标语区域 - 无限滚动 */
+        .top-slogan {
+            background-color: #222;
+            color: #ccc;
+            padding: 10px 0;
+            font-size: 14px;
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+        }
+        
+        .top-slogan-text {
+            display: inline-block;
+            padding: 0 100px;
+        }
+        
+        .top-slogan-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+        
+
+        
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        /* 英雄区域 - 包含整个首屏内容 */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        /* 背景图片层 */
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/hero-background.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.48;
+            z-index: 1;
+        }
+        
+        /* 导航栏容器 - 固定在顶部，动态定位 */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        /* Logo样式 */
+        .logo {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.1s ease-out;
+            position: absolute;
+            left: 0;
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        /* 导航按钮组 - 居中显示 */
+        .nav-buttons {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            padding: 13.5px 24px;
+            border-radius: 997px;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            transition: transform 0.2s ease;
+            white-space: nowrap;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .nav-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn-home {
+            background-color: #ff6600;
+        }
+        
+        .btn-products {
+            background-color: #4CAF50;
+        }
+        
+        .btn-company {
+            background-color: #5B9BD5;
+        }
+        
+        /* 内容区域 - 位于最底部 */
+        .hero-content {
+            position: absolute;
+            bottom: 20px;
+            left: 50px;
+            right: 50px;
+            color: #fff;
+            z-index: 10;
+            text-align: center;
+        }
+        
+        .company-name {
+            font-size: 18px;
+            margin-top: 18px;
+            font-weight: bold;
+            text-align: center;
+            white-space: nowrap;
+        }
+        
+        .main-title {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 145px;
+            font-weight: normal;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            overflow: visible;
+            margin: 0;
+        }
+        
+        /* 产品展示区域 - 严格按照设计稿 */
+        .products {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0;
+            background-color: #000;
+        }
+        
+        /* 间隔区域 */
+        .spacer {
+            height: 100px;
+            background-color: #000;
+            width: 100%;
+        }
+        
+        /* 视频区域 */
+        .video-section {
+            background-color: #000;
+            padding: 0;
+            position: relative;
+        }
+        
+        .video-container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            aspect-ratio: 16/9;
+            background-color: #111;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            margin-bottom: 30px;
+        }
+        
+        .product-card {
+            position: relative;
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-end;
+            overflow: hidden;
+            cursor: pointer;
+            transition: filter 0.3s ease;
+        }
+        
+        .product-card:hover {
+            filter: blur(5px);
+        }
+        
+        .product-card.selected {
+            filter: blur(5px);
+        }
+        
+        .product-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            border-radius: 6px;
+        }
+        
+        .product-title {
+            font-size: 16px;
+            font-weight: normal;
+            margin-bottom: 5px;
+            color: #fff;
+            white-space: nowrap;
+        }
+        
+        .product-subtitle {
+            font-size: 14px;
+            color: rgba(255,255,255,0.9);
+            white-space: nowrap;
+        }
+        
+        .more-products {
+            text-align: center;
+            margin: 0;
+            width: 100%;
+        }
+        
+        .more-products button {
+            background-color: #ff6600;
+            color: #000;
+            border: none;
+            padding: 20px 0;
+            font-size: 80px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            transition: background-color 0.3s ease;
+            display: block;
+            white-space: nowrap;
+        }
+        
+        .more-products button:hover {
+            background-color: #4CAF50;
+        }
+        
+        /* 特色文章区域 - 严格按照设计稿 */
+        .article {
+            position: relative;
+            min-height: 600px;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        /* 背景层通用样式 */
+        .article-bg-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        /* 背景层1：纯黑色 */
+        .article-bg-layer.bg-black {
+            background-color: #000;
+            z-index: 1;
+        }
+        
+        /* 背景层2：图片11.png，透明度50% */
+        .article-bg-layer.bg-layer1 {
+            opacity: 0.5;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        
+        .article-bg-layer.bg-layer1.animate-in {
+            opacity: 0.5;
+        }
+        
+        /* 背景层3：微信图片，700x700 */
+        .article-bg-layer.bg-layer2 {
+            background-repeat: no-repeat;
+            z-index: 3;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.8s ease, opacity 0.8s ease;
+        }
+        
+        .article-bg-layer.bg-layer2.animate-in {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 0.5;
+            }
+        }
+        
+        /* 顶部标题 */
+        .article-top-title {
+            position: absolute;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            z-index: 10;
+            white-space: nowrap;
+        }
+        
+        /* 文章卡片容器 */
+        .article-card {
+            position: relative;
+            width: 700px;
+            background-color: #fff;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            z-index: 20;
+            padding: 20px 20px 0;
+        }
+        
+        /* 文章卡片标题 */
+        .article-card-title {
+            font-size: 42px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 10px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
+            border-radius: 8px 8px 0 0;
+        }
+        
+        /* 文章图片 */
+        .article-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* 文章卡片Logo */
+        .article-card-logo {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            font-size: 64px;
+            font-weight: bold;
+            color: #0066cc;
+            line-height: 1;
+        }
+        
+        /* 底部文字 */
+        .article-bottom-text {
+            position: absolute;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .bottom-text-line1 {
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+        
+        .bottom-text-line2 {
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .bottom-text-line2:hover {
+            color: #ff6600;
+        }
+        
+        /* 价格表区域 - 严格按照设计稿 */
+        .price-list {
+            background-color: #f2f2f2;
+            padding: 40px 20px;
+        }
+        
+        .price-list h2 {
+            font-size: 120px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 40px;
+            text-align: left;
+            line-height: 1;
+        }
+        
+        .price-table-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .price-table {
+            width: 100%;
+        }
+        
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px dashed #999;
+        }
+        
+        .price-row.header {
+            border-bottom: 1px solid #999;
+        }
+        
+        .price-cell {
+            flex: 1;
+        }
+        
+        .price-cell.name {
+            flex: 1.5;
+        }
+        
+        .price-cell.spec {
+            flex: 1.5;
+            text-align: center;
+        }
+        
+        .price-cell.quantity {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .price-cell.price {
+            flex: 2;
+            text-align: right;
+        }
+        
+        .price-header-text {
+            font-size: 16px;
+            color: #666;
+            font-weight: normal;
+        }
+        
+        .price-cell-text {
+            font-size: 16px;
+            color: #000;
+        }
+        
+        .price-cell-text.bold {
+            font-weight: bold;
+        }
+        
+        /* 标语区域 - 严格按照设计稿 */
+        .slogan {
+            position: relative;
+            height: 724px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .slogan::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/图片12.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.5;
+            z-index: 1;
+        }
+        
+        /* 橘色便签样式 */
+        .slogan-note {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            background-color: #ff9933;
+            padding: 60px 80px;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        /* 便签装饰孔 */
+        .slogan-note::before,
+        .slogan-note::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50px;
+        }
+        
+        .slogan-note::before {
+            left: 0;
+            border-right: 2px dashed #000;
+        }
+        
+        .slogan-note::after {
+            right: 0;
+            border-left: 2px dashed #000;
+        }
+        
+        /* 圆孔装饰 */
+        .note-hole {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #000;
+            border-radius: 50%;
+        }
+        
+        .note-hole.left-1 { top: 60px; left: 15px; }
+        .note-hole.left-2 { top: 50%; left: 15px; transform: translateY(-50%); }
+        .note-hole.left-3 { bottom: 60px; left: 15px; }
+        .note-hole.right-1 { top: 60px; right: 15px; }
+        .note-hole.right-2 { top: 50%; right: 15px; transform: translateY(-50%); }
+        .note-hole.right-3 { bottom: 60px; right: 15px; }
+        
+        .slogan h2 {
+            font-size: 60px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .slogan-subtitle {
+            font-size: 18px;
+            color: #000;
+            margin-bottom: 30px;
+        }
+        
+        .slogan button {
+            background-color: #000;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .article {
+                min-height: 500px;
+            }
+        }
+        
+        /* 页脚样式 - 严格按照设计稿 */
+        footer {
+            background-color: #111;
+            color: #fff;
+            padding: 80px 40px 40px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .footer-left {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .footer-logo {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 120px;
+            font-weight: bold;
+            color: #fff;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        
+        .footer-nav {
+            display: flex;
+            gap: 80px;
+        }
+        
+        .footer-nav-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .footer-nav-header {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 24px;
+            color: #fff;
+            padding: 8px 20px;
+            border: 2px solid #fff;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            white-space: nowrap;
+        }
+        
+        .footer-nav-header.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .footer-nav-link {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 28px;
+            color: #ccc;
+            text-decoration: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            white-space: nowrap;
+        }
+        
+        .footer-nav-link.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .footer-nav-link:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+        
+        .footer-copyright {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 14px;
+            color: #666;
+            text-align: left;
+            white-space: nowrap;
+        }
+        
+        /* 响应式设计 - 禁用媒体查询中的硬编码样式，使用JavaScript自适应 */
+        @media (max-width: 768px) {
+            .nav-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-info {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部标语 -->
+    <div class="top-slogan">
+        <div class="top-slogan-content">
+            <span class="top-slogan-text">实验并不难，难在数据的真实。愿所有科研工作者保持初心，给人类一个真实的生物世界</span>
+            <span class="top-slogan-text">实验并不难，难在数据的真实。愿所有科研工作者保持初心，给人类一个真实的生物世界</span>
+        </div>
+    </div>
+    
+    <!-- 导航栏 - 固定在顶部 -->
+    <div class="nav-container">
+        <!-- Logo -->
+        <div class="logo" id="nav-logo">
+            <img src="images/logo.png" alt="Logo">
+        </div>
+        
+        <!-- 导航按钮 -->
+        <div class="nav-buttons">
+            <button class="nav-btn btn-home">主页</button>
+            <a href="products.html" class="nav-btn btn-products">产品信息</a>
+            <a href="company.html" class="nav-btn btn-company">公司</a>
+        </div>
+    </div>
+    
+    <!-- 英雄区域 -->
+    <section class="hero-section">
+        <!-- 背景图片层 - 48%透明度 -->
+        <div class="hero-background"></div>
+        
+        <!-- 主要内容 -->
+        <div class="hero-content">
+            <h1 class="main-title">MarkYeye Culture</h1>
+            <p class="company-name">马克耶耶文化有限公司</p>
+        </div>
+    </section>
+
+    <!-- 间隔区域 -->
+    <div class="spacer"></div>
+
+    <!-- 视频区域 -->
+    <section class="video-section">
+        <div class="video-container">
+            <video autoplay loop playsinline controls>
+                <source src="images/4月12日(1).mov" type="video/quicktime">
+                <source src="images/4月12日(1).mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <!-- 产品展示 - 严格按照设计稿 -->
+    <section class="products">
+        <div class="product-grid">
+            <!-- 产品1：双层WB抗体孵育盒 单色 透明款 -->
+            <div class="product-card" style="background-image: url('images/product1.jpg');" onclick="window.location.href='product-detail.html?id=1'">
+                <div class="product-info">
+                    <p class="product-title">双层WB抗体孵育盒</p>
+                    <p class="product-subtitle">单色 透明款·</p>
+                </div>
+            </div>
+
+            <!-- 产品2：双层WB抗体孵育盒 双色 定制款 -->
+            <div class="product-card" style="background-image: url('images/product2.jpg');" onclick="window.location.href='product-detail.html?id=2'">
+                <div class="product-info">
+                    <p class="product-title">双层WB抗体孵育盒</p>
+                    <p class="product-subtitle">双色 定制款·</p>
+                </div>
+            </div>
+
+            <!-- 产品3：双层WB荧光抗体孵育盒 -->
+            <div class="product-card" style="background-image: url('images/product3.jpg');" onclick="window.location.href='product-detail.html?id=3'">
+                <div class="product-info">
+                    <p class="product-title">双层WB荧光抗体孵育盒</p>
+                    <p class="product-subtitle">双色 避光款（免锡纸）·</p>
+                </div>
+            </div>
+
+            <!-- 产品4：敬请期待 -->
+            <div class="product-card" style="background-image: url('images/product4.jpg');" onclick="window.location.href='product-detail.html?id=4'">
+                <div class="product-info">
+                    <p class="product-title">新产品计划中</p>
+                    <p class="product-subtitle">发布时间待定·</p>
+                </div>
+            </div>
+        </div>
+        <div class="more-products">
+            <button onclick="window.location.href='products.html'">更多产品</button>
+        </div>
+    </section>
+    
+    <!-- 特色文章区域 - 严格按照设计稿 -->
+    <section class="article">
+        <!-- 背景层1：纯黑色 -->
+        <div class="article-bg-layer bg-black"></div>
+        <!-- 背景层2：图片11.jpg，透明度50% -->
+        <div class="article-bg-layer bg-layer1" style="background-image: url('images/图片11.jpg');"></div>
+        <!-- 背景层3：微信图片_20260408174657_48_28.jpg，840x840 -->
+        <div class="article-bg-layer bg-layer2" style="background-image: url('images/微信图片_20260408174657_48_28.jpg');"></div>
+        
+        <!-- 顶部标题 -->
+        <h2 class="article-top-title">How learn are you</h2>
+        
+        <!-- 底部文字 -->
+        <div class="article-bottom-text">
+            <p class="bottom-text-line1">想学习一下技术吗</p>
+            <a href="https://abclonal.com.cn/data-download-center/" class="bottom-text-line2" target="_blank">▶ LET'S GO</a>
+        </div>
+    </section>
+    
+    <!-- 价格表 - 严格按照设计稿 -->
+    <section class="price-list">
+        <h2>产品价格</h2>
+        <div class="price-table-container">
+            <div class="price-table">
+                <!-- 表头 -->
+                <div class="price-row header">
+                    <div class="price-cell name">
+                        <span class="price-header-text">名称</span>
+                    </div>
+                    <div class="price-cell spec">
+                        <span class="price-header-text">规格</span>
+                    </div>
+                    <div class="price-cell quantity">
+                        <span class="price-header-text">数量</span>
+                    </div>
+                    <div class="price-cell price">
+                        <span class="price-header-text">价格</span>
+                    </div>
+                </div>
+                
+                <!-- 行1 -->
+                <div class="price-row">
+                    <div class="price-cell name">
+                        <span class="price-cell-text">透明款</span>
+                    </div>
+                    <div class="price-cell spec">
+                        <span class="price-cell-text">双层/橙色</span>
+                    </div>
+                    <div class="price-cell quantity">
+                        <span class="price-cell-text">&lt;50个</span>
+                    </div>
+                    <div class="price-cell price">
+                        <span class="price-cell-text">12.8元/个</span>
+                    </div>
+                </div>
+                
+                <!-- 行2 -->
+                <div class="price-row">
+                    <div class="price-cell name">
+                        <span class="price-cell-text">透明款</span>
+                    </div>
+                    <div class="price-cell spec">
+                        <span class="price-cell-text">双层/橙色</span>
+                    </div>
+                    <div class="price-cell quantity">
+                        <span class="price-cell-text">50~100个</span>
+                    </div>
+                    <div class="price-cell price">
+                        <span class="price-cell-text">8.0元/个</span>
+                    </div>
+                </div>
+                
+                <!-- 行3 -->
+                <div class="price-row">
+                    <div class="price-cell name">
+                        <span class="price-cell-text">透明款</span>
+                    </div>
+                    <div class="price-cell spec">
+                        <span class="price-cell-text">双层/橙色</span>
+                    </div>
+                    <div class="price-cell quantity">
+                        <span class="price-cell-text">100~500个</span>
+                    </div>
+                    <div class="price-cell price">
+                        <span class="price-cell-text">7.0元/个</span>
+                    </div>
+                </div>
+                
+                <!-- 行4 -->
+                <div class="price-row">
+                    <div class="price-cell name">
+                        <span class="price-cell-text">透明款</span>
+                    </div>
+                    <div class="price-cell spec">
+                        <span class="price-cell-text">双层/橙色</span>
+                    </div>
+                    <div class="price-cell quantity">
+                        <span class="price-cell-text">500~1000个</span>
+                    </div>
+                    <div class="price-cell price">
+                        <span class="price-cell-text">5.8元/个（可印logo，可定制颜色）</span>
+                    </div>
+                </div>
+                
+                <!-- 行5 -->
+                <div class="price-row">
+                    <div class="price-cell name">
+                        <span class="price-cell-text">透明款</span>
+                    </div>
+                    <div class="price-cell spec">
+                        <span class="price-cell-text">双层/橙色</span>
+                    </div>
+                    <div class="price-cell quantity">
+                        <span class="price-cell-text">&gt;1000个</span>
+                    </div>
+                    <div class="price-cell price">
+                        <span class="price-cell-text">5.2元/个（可印logo，可定制颜色）</span>
+                    </div>
+                </div>
+                
+                <!-- 行6 -->
+                <div class="price-row">
+                    <div class="price-cell name">
+                        <span class="price-cell-text">避光款</span>
+                    </div>
+                    <div class="price-cell spec">
+                        <span class="price-cell-text">双层/黑红色</span>
+                    </div>
+                    <div class="price-cell quantity">
+                        <span class="price-cell-text">同透明款</span>
+                    </div>
+                    <div class="price-cell price">
+                        <span class="price-cell-text">同透明款</span>
+                    </div>
+                </div>
+                
+                <!-- 行7 -->
+                <div class="price-row">
+                    <div class="price-cell name">
+                        <span class="price-cell-text">定制款</span>
+                    </div>
+                    <div class="price-cell spec">
+                        <span class="price-cell-text">双层/颜色可定制</span>
+                    </div>
+                    <div class="price-cell quantity">
+                        <span class="price-cell-text">500~1000个</span>
+                    </div>
+                    <div class="price-cell price">
+                        <span class="price-cell-text">5.8元/个（可印logo）</span>
+                    </div>
+                </div>
+                
+                <!-- 行8 -->
+                <div class="price-row">
+                    <div class="price-cell name">
+                        <span class="price-cell-text">定制款</span>
+                    </div>
+                    <div class="price-cell spec">
+                        <span class="price-cell-text">双层/颜色可定制</span>
+                    </div>
+                    <div class="price-cell quantity">
+                        <span class="price-cell-text">&gt;1000个</span>
+                    </div>
+                    <div class="price-cell price">
+                        <span class="price-cell-text">5.2元/个（可印logo）</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 标语区域 - 严格按照设计稿 -->
+    <section class="slogan">
+        <div class="slogan-note">
+            <!-- 左侧圆孔装饰 -->
+            <div class="note-hole left-1"></div>
+            <div class="note-hole left-2"></div>
+            <div class="note-hole left-3"></div>
+            <!-- 右侧圆孔装饰 -->
+            <div class="note-hole right-1"></div>
+            <div class="note-hole right-2"></div>
+            <div class="note-hole right-3"></div>
+            
+            <h2>不只有实验还有生活</h2>
+            <p class="slogan-subtitle">孵育盒用不上了，可以用来装饰品</p>
+            <button>支持我们</button>
+        </div>
+    </section>
+    
+    <!-- 页脚 - 严格按照设计稿 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-left">
+                <div class="footer-logo">MarkYeye<br>Culture</div>
+                <div class="footer-copyright">©2026 JIXINYUE</div>
+            </div>
+            <div class="footer-nav">
+                <div class="footer-nav-column">
+                    <span class="footer-nav-header">链接</span>
+                    <a href="#" class="footer-nav-link">首页</a>
+                    <a href="products.html" class="footer-nav-link">产品信息</a>
+                    <a href="company.html" class="footer-nav-link">公司</a>
+                </div>
+                <div class="footer-nav-column">
+                    <span class="footer-nav-header">可联系</span>
+                    <a href="#" class="footer-nav-link">抖音</a>
+                    <a href="#" class="footer-nav-link">小红书</a>
+                    <a href="#" class="footer-nav-link">拼多多</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        const logo = document.getElementById('nav-logo');
+        let lastScrollY = 0;
+        
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            const rotation = currentScrollY * 0.1;
+            logo.style.transform = `rotate(${rotation}deg)`;
+            lastScrollY = currentScrollY;
+        });
+        
+        function selectProduct(card) {
+            const allCards = document.querySelectorAll('.product-card');
+            allCards.forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+        }
+        
+        // Featured album section自适应缩放
+        function updateArticleScale() {
+            const article = document.querySelector('.article');
+            if (!article) return;
+            
+            const baseWidth = 1280;
+            const currentWidth = window.innerWidth;
+            const scale = currentWidth / baseWidth;
+            
+            const articleHeight = 1150 * scale;
+            const imageSize = 700 * scale;
+            
+            article.style.height = `${articleHeight}px`;
+            
+            const topTitle = document.querySelector('.article-top-title');
+            if (topTitle) {
+                topTitle.style.fontSize = `${120 * scale}px`;
+                const topArea = (articleHeight - imageSize) / 2;
+                topTitle.style.top = `${topArea / 2 - (120 * scale) / 2}px`;
+            }
+            
+            const bgLayer2 = document.querySelector('.article-bg-layer.bg-layer2');
+            if (bgLayer2) {
+                bgLayer2.style.backgroundSize = `${imageSize}px`;
+            }
+            
+            const bottomText = document.querySelector('.article-bottom-text');
+            if (bottomText) {
+                const bottomArea = (articleHeight - imageSize) / 2;
+                bottomText.style.bottom = `${bottomArea / 2}px`;
+            }
+            
+            const bottomLine1 = document.querySelector('.bottom-text-line1');
+            if (bottomLine1) {
+                bottomLine1.style.fontSize = `${18 * scale}px`;
+            }
+            
+            const bottomLine2 = document.querySelector('.bottom-text-line2');
+            if (bottomLine2) {
+                bottomLine2.style.fontSize = `${22 * scale}px`;
+            }
+        }
+        
+        window.addEventListener('load', updateArticleScale);
+        window.addEventListener('resize', updateArticleScale);
+        
+        // 滚动动画
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.2,
+                rootMargin: '0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in');
+                    }
+                });
+            }, observerOptions);
+            
+            const bgLayer1 = document.querySelector('.article-bg-layer.bg-layer1');
+            const bgLayer2 = document.querySelector('.article-bg-layer.bg-layer2');
+            
+            if (bgLayer1) observer.observe(bgLayer1);
+            if (bgLayer2) observer.observe(bgLayer2);
+            
+            const footerHeaders = document.querySelectorAll('.footer-nav-header');
+            footerHeaders.forEach((header, index) => {
+                setTimeout(() => {
+                    observer.observe(header);
+                }, index * 100);
+            });
+            
+            const footerLinks = document.querySelectorAll('.footer-nav-link');
+            footerLinks.forEach((link, index) => {
+                setTimeout(() => {
+                    observer.observe(link);
+                }, 200 + index * 100);
+            });
+        }
+        
+        // Footer文字自适应
+        function updateFooterScale() {
+            const baseWidth = 1280;
+            const currentWidth = window.innerWidth;
+            const scale = currentWidth / baseWidth;
+            
+            const footerLogo = document.querySelector('.footer-logo');
+            if (footerLogo) {
+                footerLogo.style.fontSize = `${120 * scale}px`;
+            }
+            
+            const footerHeaders = document.querySelectorAll('.footer-nav-header');
+            footerHeaders.forEach(header => {
+                header.style.fontSize = `${24 * scale}px`;
+                header.style.padding = `${8 * scale}px ${20 * scale}px`;
+            });
+            
+            const footerLinks = document.querySelectorAll('.footer-nav-link');
+            footerLinks.forEach(link => {
+                link.style.fontSize = `${28 * scale}px`;
+            });
+            
+            const footerCopyright = document.querySelector('.footer-copyright');
+            if (footerCopyright) {
+                footerCopyright.style.fontSize = `${14 * scale}px`;
+            }
+        }
+        
+        // Hero、Navigation、List自适应
+        function updateHeroNavListScale() {
+            const baseWidth = 1280;
+            const currentWidth = window.innerWidth;
+            const scale = currentWidth / baseWidth;
+            
+            const mainTitle = document.querySelector('.main-title');
+            if (mainTitle) {
+                mainTitle.style.fontSize = `${145 * scale}px`;
+                mainTitle.style.fontFamily = "'Tilt Warp', sans-serif";
+            }
+            
+            const companyName = document.querySelector('.company-name');
+            if (companyName) {
+                companyName.style.fontSize = `${18 * scale}px`;
+                companyName.style.marginTop = `${18 * scale}px`;
+            }
+            
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.style.bottom = `${20 * scale}px`;
+                heroContent.style.left = `${50 * scale}px`;
+                heroContent.style.right = `${50 * scale}px`;
+            }
+            
+            const logo = document.querySelector('.logo');
+            if (logo) {
+                logo.style.width = `${50 * scale}px`;
+                logo.style.height = `${50 * scale}px`;
+            }
+            
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.style.fontSize = `${20 * scale}px`;
+                btn.style.padding = `${13.5 * scale}px ${24 * scale}px`;
+                btn.style.borderRadius = '997px';
+            });
+            
+            const navContainer = document.querySelector('.nav-container');
+            if (navContainer) {
+                navContainer.style.left = `${20 * scale}px`;
+                navContainer.style.right = `${20 * scale}px`;
+            }
+            
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach(card => {
+                card.style.height = `${500 * scale}px`;
+            });
+            
+            const productTitles = document.querySelectorAll('.product-title');
+            productTitles.forEach(title => {
+                title.style.fontSize = `${20 * scale}px`;
+            });
+            
+            const productSubtitles = document.querySelectorAll('.product-subtitle');
+            productSubtitles.forEach(subtitle => {
+                subtitle.style.fontSize = `${14 * scale}px`;
+            });
+            
+            const moreProductsBtn = document.querySelector('.more-products button');
+            if (moreProductsBtn) {
+                moreProductsBtn.style.fontSize = `${80 * scale}px`;
+                moreProductsBtn.style.padding = `${20 * scale}px 0`;
+            }
+            
+            const videoContainer = document.querySelector('.video-container');
+            if (videoContainer) {
+                videoContainer.style.maxWidth = `${1280 * scale}px`;
+            }
+        }
+        
+        window.addEventListener('load', () => {
+            updateArticleScale();
+            initScrollAnimations();
+            updateFooterScale();
+            updateHeroNavListScale();
+            updateNavigationPosition();
+        });
+        window.addEventListener('resize', () => {
+            updateArticleScale();
+            updateFooterScale();
+            updateHeroNavListScale();
+            updateNavigationPosition();
+        });
+        
+        // 动态调整Navigation位置，避免与Marquee重合
+        function updateNavigationPosition() {
+            const marquee = document.querySelector('.top-slogan');
+            const navContainer = document.querySelector('.nav-container');
+            
+            if (marquee && navContainer) {
+                const marqueeHeight = marquee.offsetHeight;
+                const baseWidth = 1280;
+                const currentWidth = window.innerWidth;
+                const scale = currentWidth / baseWidth;
+                
+                // 设置Navigation的top为Marquee的高度加上额外间距
+                navContainer.style.top = `${marqueeHeight + 20 * scale}px`;
+            }
+        }
+        
+        // 立即执行自适应
+        updateHeroNavListScale();
+        updateNavigationPosition();
+    </script>
+</body>
+</html>

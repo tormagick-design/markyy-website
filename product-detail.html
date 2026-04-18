@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品详情 - MarkYeye Culture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* 顶部滚动标语 */
+        .top-slogan {
+            background-color: #222;
+            color: #ccc;
+            padding: 10px 0;
+            font-size: 14px;
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+        }
+        
+        .top-slogan-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+        
+        .top-slogan-text {
+            display: inline-block;
+            padding: 0 100px;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* 导航栏 */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.1s ease-out;
+            position: absolute;
+            left: 0;
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex: 1;
+        }
+        
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 13.5px 24px;
+            border-radius: 997px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .nav-btn.active {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* 产品详情区域 */
+        .product-detail-container {
+            padding: 100px 40px 40px;
+        }
+        
+        /* 产品标题 */
+        .product-title {
+            font-size: 60px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: 'Tilt Warp', sans-serif;
+        }
+        
+        /* 产品主图 */
+        .product-main-image {
+            width: 100%;
+            max-width: 1000px;
+            height: 600px;
+            margin: 0 auto 60px;
+            background-color: #111;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 产品介绍 */
+        .product-intro {
+            max-width: 1000px;
+            margin: 0 auto 80px;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #ccc;
+        }
+        
+        .product-intro-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        /* 产品特点区域 */
+        .product-features {
+            max-width: 1000px;
+            margin: 0 auto 80px;
+        }
+        
+        .feature-item {
+            display: flex;
+            gap: 60px;
+            margin-bottom: 80px;
+            align-items: center;
+        }
+        
+        .feature-item.reverse {
+            flex-direction: row-reverse;
+        }
+        
+        .feature-image {
+            width: 500px;
+            height: 400px;
+            background-color: #111;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+            flex-shrink: 0;
+        }
+        
+        .feature-content {
+            flex: 1;
+        }
+        
+        .feature-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .feature-desc {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #ccc;
+        }
+        
+        /* 更多产品 */
+        .more-products-section {
+            background-color: #111;
+            padding: 80px 40px;
+        }
+        
+        .more-products-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #666;
+        }
+        
+        .more-products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .more-product-item {
+            background-color: #222;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .more-product-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .more-product-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background-size: cover;
+            background-position: center;
+            background-color: #333;
+        }
+        
+        .more-product-info {
+            padding: 20px;
+        }
+        
+        .more-product-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .more-product-spec {
+            font-size: 14px;
+            color: #888;
+        }
+        
+        /* 标语区域 */
+        .slogan-section {
+            background-color: #000;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .slogan-text {
+            font-size: 18px;
+            color: #666;
+            font-family: 'Tilt Warp', sans-serif;
+        }
+        
+        /* 标语便签 */
+        .slogan {
+            background-color: #000;
+            padding: 80px 40px;
+        }
+        
+        .slogan-note {
+            background-color: #ff6b00;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            position: relative;
+            border-radius: 4px;
+        }
+        
+        .note-hole {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background-color: #000;
+            border-radius: 50%;
+        }
+        
+        .note-hole.left-1 { left: 20px; top: 30px; }
+        .note-hole.left-2 { left: 20px; top: 50%; transform: translateY(-50%); }
+        .note-hole.left-3 { left: 20px; bottom: 30px; }
+        .note-hole.right-1 { right: 20px; top: 30px; }
+        .note-hole.right-2 { right: 20px; top: 50%; transform: translateY(-50%); }
+        .note-hole.right-3 { right: 20px; bottom: 30px; }
+        
+        .slogan-note h2 {
+            color: #000;
+            font-size: 48px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .slogan-subtitle {
+            color: #000;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .slogan-note button {
+            display: block;
+            margin: 0 auto;
+            background-color: #000;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .slogan-note button:hover {
+            background-color: #333;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #000;
+            padding: 60px 40px;
+        }
+        
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        
+        .footer-left {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .footer-logo {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 120px;
+            font-weight: bold;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        
+        .footer-copyright {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .footer-nav {
+            display: flex;
+            gap: 80px;
+        }
+        
+        .footer-nav-column {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .footer-nav-header {
+            font-size: 24px;
+            font-weight: bold;
+            padding: 8px 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .footer-nav-header:nth-child(1) { animation-delay: 0.1s; }
+        .footer-nav-header:nth-child(2) { animation-delay: 0.2s; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .footer-nav-link {
+            font-size: 28px;
+            color: #fff;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .footer-nav-link:hover {
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部滚动标语 -->
+    <section class="top-slogan">
+        <div class="top-slogan-content">
+            <span class="top-slogan-text">专注科研 · 品质保障 · 创新设计 · 用心服务 · 专注科研 · 品质保障 · 创新设计 · 用心服务 · </span>
+            <span class="top-slogan-text">专注科研 · 品质保障 · 创新设计 · 用心服务 · 专注科研 · 品质保障 · 创新设计 · 用心服务 · </span>
+        </div>
+    </section>
+    
+    <!-- 导航栏 -->
+    <nav class="nav-container">
+        <div class="logo">
+            <a href="index.html">
+                <img id="nav-logo" src="images/logo.png" alt="Logo">
+            </a>
+        </div>
+        <div class="nav-buttons">
+            <a href="index.html" class="nav-btn">主页</a>
+            <a href="products.html" class="nav-btn active">产品信息</a>
+            <a href="company.html" class="nav-btn">公司</a>
+        </div>
+    </nav>
+    
+    <!-- 产品详情 -->
+    <section class="product-detail-container">
+        <h1 class="product-title" id="detail-product-title">产品名称</h1>
+        
+        <div class="product-main-image" id="detail-main-image"></div>
+        
+        <div class="product-intro">
+            <div class="product-intro-label">产品介绍</div>
+            <p id="detail-product-intro">产品介绍内容...</p>
+        </div>
+        
+        <div class="product-features" id="detail-features">
+            <!-- 动态添加产品特点 -->
+        </div>
+    </section>
+    
+    <!-- 更多产品 -->
+    <section class="more-products-section">
+        <div class="more-products-title">More products</div>
+        <div class="more-products-grid" id="more-products-grid">
+            <!-- 动态添加更多产品 -->
+        </div>
+    </section>
+    
+    <!-- 标语区域 -->
+    <section class="slogan-section">
+        <p class="slogan-text">End of reel · Fin ·</p>
+    </section>
+    
+    <!-- 标语便签 -->
+    <section class="slogan">
+        <div class="slogan-note">
+            <div class="note-hole left-1"></div>
+            <div class="note-hole left-2"></div>
+            <div class="note-hole left-3"></div>
+            <div class="note-hole right-1"></div>
+            <div class="note-hole right-2"></div>
+            <div class="note-hole right-3"></div>
+            
+            <h2>不只有实验 还有生活</h2>
+            <p class="slogan-subtitle">孵育盒用不上了，可以用来装饰品</p>
+            <button>支持我们</button>
+        </div>
+    </section>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-left">
+                <div class="footer-logo">MarkYeye<br>Culture</div>
+                <div class="footer-copyright">©2026 JIXINYUE</div>
+            </div>
+            <div class="footer-nav">
+                <div class="footer-nav-column">
+                    <span class="footer-nav-header">链接</span>
+                    <a href="index.html" class="footer-nav-link">主页</a>
+                    <a href="products.html" class="footer-nav-link">产品信息</a>
+                    <a href="company.html" class="footer-nav-link">公司</a>
+                </div>
+                <div class="footer-nav-column">
+                    <span class="footer-nav-header">可联系</span>
+                    <a href="#" class="footer-nav-link">抖音</a>
+                    <a href="#" class="footer-nav-link">小红书</a>
+                    <a href="#" class="footer-nav-link">拼多多</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        const products = {
+            1: {
+                id: 1,
+                name: '双层wb抗体孵育盒',
+                spec: '单色 透明款·',
+                image: 'images/jimeng-2026-04-08-4070.png',
+                intro: '双层设计，上层可孵育6张条装膜，下层可孵育2张整膜。上层格子尺寸：2.2*8.3cm；下层格子尺寸：6.4*8.3cm。',
+                features: [
+                    {
+                        title: '一盒双用，重塑实验灵活性',
+                        desc: '传统的孵育盒往往功能单一，导致实验台面拥挤且成本增加。我们的双层分区设计打破了这一局限。上层空间专为条状膜设计，下层空间则完美适配整膜。这意味着，您只需一个盒子，即可灵活应对不同的实验需求。真正实现"一盒抵两盒"，大幅降低耗材采购与管理成本。',
+                        image: 'images/双层.png'
+                    },
+                    {
+                        title: '汇聚式引流口，告别泼洒烦恼',
+                        desc: '倾倒抗体或清洗液时的泼洒与挂壁，是实验室常见的困扰。本产品特别设计了汇聚式引流口与注液口。这一精巧结构利用流体力学原理，引导液体集中、顺畅地导出，有效避免了倾倒时的四溅与残留。这不仅保持了实验环境的整洁，更减少了交叉污染的风险，让每一次操作都从容不迫。',
+                        image: 'images/IMG_7499.jpeg'
+                    },
+                    {
+                        title: '低吸附材质，守护珍贵试剂',
+                        desc: '我们深知抗体试剂的昂贵与珍贵。因此，孵育盒内壁采用了特殊的低吸附材质，表面极度光滑。这种材质能显著降低蛋白与抗体的非特异性吸附，确保试剂最大限度地作用于膜上，而非浪费在盒壁上。实验表明，使用该孵育盒可有效减少抗体用量，在保证实验结果的同时，为您节约宝贵的科研经费。',
+                        image: 'images/jimeng-2026-04-08-4070.png'
+                    }
+                ]
+            },
+            2: {
+                id: 2,
+                name: '双层wb抗体孵育盒',
+                spec: '双色 定制款·',
+                image: 'images/jimeng-2026-04-08-8934.png',
+                intro: '双层设计，上层可孵育6张条装膜，下层可孵育2张整膜。上层格子尺寸：2.2*8.3cm；下层格子尺寸：6.4*8.3cm。内盒，扣子外盒颜色均可定制。',
+                features: [
+                    {
+                        title: '一盒双用，重塑实验灵活性',
+                        desc: '传统的孵育盒往往功能单一，导致实验台面拥挤且成本增加。我们的双层分区设计打破了这一局限。上层空间专为条状膜设计，下层空间则完美适配整膜。这意味着，您只需一个盒子，即可灵活应对不同的实验需求。真正实现"一盒抵两盒"，大幅降低耗材采购与管理成本。',
+                        image: 'images/双层.png'
+                    },
+                    {
+                        title: '汇聚式引流口，告别泼洒烦恼',
+                        desc: '倾倒抗体或清洗液时的泼洒与挂壁，是实验室常见的困扰。本产品特别设计了汇聚式引流口与注液口。这一精巧结构利用流体力学原理，引导液体集中、顺畅地导出，有效避免了倾倒时的四溅与残留。这不仅保持了实验环境的整洁，更减少了交叉污染的风险，让每一次操作都从容不迫。',
+                        image: 'images/IMG_7499.jpeg'
+                    },
+                    {
+                        title: '低吸附材质，守护珍贵试剂',
+                        desc: '我们深知抗体试剂的昂贵与珍贵。因此，孵育盒内壁采用了特殊的低吸附材质，表面极度光滑。这种材质能显著降低蛋白与抗体的非特异性吸附，确保试剂最大限度地作用于膜上，而非浪费在盒壁上。实验表明，使用该孵育盒可有效减少抗体用量，在保证实验结果的同时，为您节约宝贵的科研经费。',
+                        image: 'images/jimeng-2026-04-08-8934.png'
+                    }
+                ]
+            },
+            3: {
+                id: 3,
+                name: '双层wb荧光抗体孵育盒',
+                spec: '双色 避光款（免锡纸）·',
+                image: 'images/避光.jpg',
+                intro: '双层设计，上层可孵育6张条装膜，下层可孵育2张整膜。上层格子尺寸：2.2*8.3cm；下层格子尺寸：6.4*8.3cm。全黑处理，光照不透，免用锡纸。',
+                features: [
+                    {
+                        title: '一盒双用，重塑实验灵活性',
+                        desc: '传统的孵育盒往往功能单一，导致实验台面拥挤且成本增加。我们的双层分区设计打破了这一局限。上层空间专为条状膜设计，下层空间则完美适配整膜。这意味着，您只需一个盒子，即可灵活应对不同的实验需求。真正实现"一盒抵两盒"，大幅降低耗材采购与管理成本。',
+                        image: 'images/双层.png'
+                    },
+                    {
+                        title: '汇聚式引流口，告别泼洒烦恼',
+                        desc: '倾倒抗体或清洗液时的泼洒与挂壁，是实验室常见的困扰。本产品特别设计了汇聚式引流口与注液口。这一精巧结构利用流体力学原理，引导液体集中、顺畅地导出，有效避免了倾倒时的四溅与残留。这不仅保持了实验环境的整洁，更减少了交叉污染的风险，让每一次操作都从容不迫。',
+                        image: 'images/IMG_7499.jpeg'
+                    },
+                    {
+                        title: '低吸附材质，守护珍贵试剂',
+                        desc: '我们深知抗体试剂的昂贵与珍贵。因此，孵育盒内壁采用了特殊的低吸附材质，表面极度光滑。这种材质能显著降低蛋白与抗体的非特异性吸附，确保试剂最大限度地作用于膜上，而非浪费在盒壁上。实验表明，使用该孵育盒可有效减少抗体用量，在保证实验结果的同时，为您节约宝贵的科研经费。',
+                        image: 'images/避光.jpg'
+                    }
+                ]
+            },
+            4: {
+                id: 4,
+                name: '新产品计划中',
+                spec: '发布时间待定·',
+                image: 'images/product4.jpg',
+                intro: '我们正在研发更多创新产品，敬请期待！',
+                features: [
+                    {
+                        title: '敬请期待',
+                        desc: '更多精彩内容即将推出...',
+                        image: 'images/product4.jpg'
+                    }
+                ]
+            }
+        };
+        
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            const regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            const results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+        
+        function loadProductDetail() {
+            const productId = getUrlParameter('id') || '1';
+            const product = products[productId];
+            
+            if (!product) {
+                console.error('Product not found');
+                return;
+            }
+            
+            document.getElementById('detail-product-title').textContent = product.name;
+            
+            const mainImage = document.getElementById('detail-main-image');
+            mainImage.style.backgroundImage = `url('${product.image}')`;
+            
+            document.getElementById('detail-product-intro').textContent = product.intro;
+            
+            const featuresContainer = document.getElementById('detail-features');
+            featuresContainer.innerHTML = '';
+            
+            product.features.forEach((feature, index) => {
+                const isReverse = index % 2 === 1;
+                const featureHtml = `
+                    <div class="feature-item ${isReverse ? 'reverse' : ''}">
+                        <div class="feature-image" style="background-image: url('${feature.image}');"></div>
+                        <div class="feature-content">
+                            <h3 class="feature-title">${feature.title}</h3>
+                            <p class="feature-desc">${feature.desc}</p>
+                        </div>
+                    </div>
+                `;
+                featuresContainer.innerHTML += featureHtml;
+            });
+            
+            loadMoreProducts(productId);
+        }
+        
+        function loadMoreProducts(currentProductId) {
+            const grid = document.getElementById('more-products-grid');
+            grid.innerHTML = '';
+            
+            Object.values(products).forEach(product => {
+                if (product.id != currentProductId && product.id < 4) {
+                    const productHtml = `
+                        <div class="more-product-item" onclick="window.location.href='product-detail.html?id=${product.id}'">
+                            <div class="more-product-image" style="background-image: url('${product.image}');"></div>
+                            <div class="more-product-info">
+                                <div class="more-product-name">${product.name}</div>
+                                <div class="more-product-spec">${product.spec}</div>
+                            </div>
+                        </div>
+                    `;
+                    grid.innerHTML += productHtml;
+                }
+            });
+        }
+        
+        const logo = document.getElementById('nav-logo');
+        let lastScrollY = 0;
+        
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            const rotation = currentScrollY * 0.1;
+            logo.style.transform = `rotate(${rotation}deg)`;
+            lastScrollY = currentScrollY;
+        });
+        
+        function updateNavigationPosition() {
+            const marquee = document.querySelector('.top-slogan');
+            const navContainer = document.querySelector('.nav-container');
+            
+            if (marquee && navContainer) {
+                const marqueeHeight = marquee.offsetHeight;
+                const baseWidth = 1280;
+                const currentWidth = window.innerWidth;
+                const scale = currentWidth / baseWidth;
+                
+                navContainer.style.top = `${marqueeHeight + 20 * scale}px`;
+            }
+        }
+        
+        function updateNavScale() {
+            const baseWidth = 1280;
+            const currentWidth = window.innerWidth;
+            const scale = currentWidth / baseWidth;
+            
+            const logo = document.querySelector('.logo');
+            if (logo) {
+                logo.style.width = `${50 * scale}px`;
+                logo.style.height = `${50 * scale}px`;
+            }
+            
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.style.fontSize = `${20 * scale}px`;
+                btn.style.padding = `${13.5 * scale}px ${24 * scale}px`;
+                btn.style.borderRadius = '997px';
+            });
+            
+            const navContainer = document.querySelector('.nav-container');
+            if (navContainer) {
+                navContainer.style.left = `${20 * scale}px`;
+                navContainer.style.right = `${20 * scale}px`;
+            }
+            
+            const productTitle = document.querySelector('.product-title');
+            if (productTitle) {
+                productTitle.style.fontSize = `${60 * scale}px`;
+            }
+            
+            const mainImage = document.querySelector('.product-main-image');
+            if (mainImage) {
+                mainImage.style.height = `${600 * scale}px`;
+            }
+            
+            const productIntro = document.querySelector('.product-intro');
+            if (productIntro) {
+                productIntro.style.fontSize = `${18 * scale}px`;
+            }
+            
+            const featureImages = document.querySelectorAll('.feature-image');
+            featureImages.forEach(img => {
+                img.style.width = `${500 * scale}px`;
+                img.style.height = `${400 * scale}px`;
+            });
+            
+            const featureTitles = document.querySelectorAll('.feature-title');
+            featureTitles.forEach(title => {
+                title.style.fontSize = `${28 * scale}px`;
+            });
+            
+            const featureDescs = document.querySelectorAll('.feature-desc');
+            featureDescs.forEach(desc => {
+                desc.style.fontSize = `${16 * scale}px`;
+            });
+        }
+        
+        function updateFooterScale() {
+            const baseWidth = 1280;
+            const currentWidth = window.innerWidth;
+            const scale = currentWidth / baseWidth;
+            
+            const footerLogo = document.querySelector('.footer-logo');
+            if (footerLogo) {
+                footerLogo.style.fontSize = `${120 * scale}px`;
+            }
+            
+            const footerHeaders = document.querySelectorAll('.footer-nav-header');
+            footerHeaders.forEach(header => {
+                header.style.fontSize = `${24 * scale}px`;
+                header.style.padding = `${8 * scale}px ${20 * scale}px`;
+            });
+            
+            const footerLinks = document.querySelectorAll('.footer-nav-link');
+            footerLinks.forEach(link => {
+                link.style.fontSize = `${28 * scale}px`;
+            });
+            
+            const footerCopyright = document.querySelector('.footer-copyright');
+            if (footerCopyright) {
+                footerCopyright.style.fontSize = `${14 * scale}px`;
+            }
+        }
+        
+        window.addEventListener('load', () => {
+            loadProductDetail();
+            updateNavScale();
+            updateNavigationPosition();
+            updateFooterScale();
+        });
+        
+        window.addEventListener('resize', () => {
+            updateNavScale();
+            updateNavigationPosition();
+            updateFooterScale();
+        });
+    </script>
+</body>
+</html>

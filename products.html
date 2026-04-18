@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品介绍 - MarkYeye Culture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tilt+Warp&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #000;
+        }
+        
+        /* 顶部标语区域 */
+        .top-slogan {
+            background-color: #222;
+            color: #ccc;
+            padding: 10px 0;
+            font-size: 14px;
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+        }
+        
+        .top-slogan-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+        
+        .top-slogan-text {
+            display: inline-block;
+            padding: 0 100px;
+        }
+        
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        /* 导航栏 */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.1s ease-out;
+            position: absolute;
+            left: 0;
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .nav-buttons {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            padding: 13.5px 24px;
+            border-radius: 997px;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            transition: transform 0.2s ease;
+            white-space: nowrap;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .nav-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn-home {
+            background-color: #ff6600;
+        }
+        
+        .btn-products {
+            background-color: #4CAF50;
+        }
+        
+        .btn-company {
+            background-color: #5B9BD5;
+        }
+        
+        /* 产品介绍区域 */
+        .products-intro {
+            padding: 60px 40px 20px;
+            background-color: #000;
+        }
+        
+        .products-title {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 120px;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 60px;
+            white-space: nowrap;
+        }
+        
+        /* 产品网格 - 严格按照设计稿 */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 30px;
+            padding: 0 40px;
+        }
+        
+        .product-item {
+            position: relative;
+            height: 700px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-end;
+            overflow: hidden;
+            cursor: pointer;
+            transition: filter 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .product-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            filter: blur(5px);
+        }
+        
+        .product-item.selected {
+            filter: blur(5px);
+        }
+        
+        .product-item-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            border-radius: 6px;
+        }
+        
+        .product-item-name {
+            font-size: 16px;
+            font-weight: normal;
+            margin-bottom: 5px;
+            color: #fff;
+            white-space: nowrap;
+        }
+        
+        .product-item-spec {
+            font-size: 14px;
+            color: rgba(255,255,255,0.9);
+            white-space: nowrap;
+        }
+        
+        .product-item.special .product-item-image-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            border-radius: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .logo-large {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 120px;
+            color: #000;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .logo-large::before {
+            content: 'LIH';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            color: transparent;
+            -webkit-text-stroke: 2px #000;
+            z-index: 0;
+        }
+        
+        .logo-large::after {
+            content: 'LIH';
+            position: relative;
+            z-index: 1;
+            color: #000;
+        }
+        
+        .special-text {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 48px;
+            color: #fff;
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+        
+        /* 标语区域 */
+        .slogan-section {
+            padding: 10px 0;
+            text-align: center;
+            background-color: #000;
+        }
+        
+        .slogan-text {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 36px;
+            color: #fff;
+            font-style: italic;
+        }
+        
+        /* 标语区域 - 橘色便签 */
+        .slogan {
+            position: relative;
+            height: 724px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .slogan::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/图片12.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.5;
+            z-index: 1;
+        }
+        
+        .slogan-note {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            background-color: #ff9933;
+            padding: 60px 80px;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .slogan-note::before,
+        .slogan-note::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50px;
+        }
+        
+        .slogan-note::before {
+            left: 0;
+            border-right: 2px dashed #000;
+        }
+        
+        .slogan-note::after {
+            right: 0;
+            border-left: 2px dashed #000;
+        }
+        
+        .note-hole {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #000;
+            border-radius: 50%;
+        }
+        
+        .note-hole.left-1 { top: 60px; left: 15px; }
+        .note-hole.left-2 { top: 50%; left: 15px; transform: translateY(-50%); }
+        .note-hole.left-3 { bottom: 60px; left: 15px; }
+        .note-hole.right-1 { top: 60px; right: 15px; }
+        .note-hole.right-2 { top: 50%; right: 15px; transform: translateY(-50%); }
+        .note-hole.right-3 { bottom: 60px; right: 15px; }
+        
+        .slogan h2 {
+            font-size: 60px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .slogan-subtitle {
+            font-size: 18px;
+            color: #000;
+            margin-bottom: 30px;
+        }
+        
+        .slogan button {
+            background-color: #000;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #111;
+            color: #fff;
+            padding: 80px 40px 40px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .footer-left {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .footer-logo {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 120px;
+            font-weight: bold;
+            color: #fff;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        
+        .footer-nav {
+            display: flex;
+            gap: 80px;
+        }
+        
+        .footer-nav-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .footer-nav-header {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 24px;
+            color: #fff;
+            padding: 8px 20px;
+            border: 2px solid #fff;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 20px;
+            white-space: nowrap;
+        }
+        
+        .footer-nav-link {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 28px;
+            color: #ccc;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        
+        .footer-nav-link:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+        
+        .footer-copyright {
+            font-family: 'Tilt Warp', sans-serif;
+            font-size: 14px;
+            color: #666;
+            text-align: left;
+            white-space: nowrap;
+        }
+        
+        /* 自适应 */
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-title {
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-slogan">
+        <div class="top-slogan-content">
+            <span class="top-slogan-text">实验并不难，难在数据的真实。愿所有科研工作者保持初心，给人类一个真实的生物世界</span>
+            <span class="top-slogan-text">实验并不难，难在数据的真实。愿所有科研工作者保持初心，给人类一个真实的生物世界</span>
+        </div>
+    </div>
+    
+    <div class="nav-container">
+        <div class="logo" id="nav-logo">
+            <img src="images/logo.png" alt="Logo">
+        </div>
+        
+        <div class="nav-buttons">
+            <a href="index.html" class="nav-btn btn-home">主页</a>
+            <button class="nav-btn btn-products">产品信息</button>
+            <a href="company.html" class="nav-btn btn-company">公司</a>
+        </div>
+    </div>
+    
+    <section class="products-intro">
+        <h1 class="products-title">产品介绍</h1>
+        
+        <div class="products-grid">
+            <div class="product-item" style="background-image: url('images/product1.jpg');" onclick="window.location.href='product-detail.html?id=1'">
+                <div class="product-item-info">
+                    <div class="product-item-name">双层wb抗体孵育盒</div>
+                    <div class="product-item-spec">单色 透明款·</div>
+                </div>
+            </div>
+            
+            <div class="product-item" style="background-image: url('images/product2.jpg');" onclick="window.location.href='product-detail.html?id=2'">
+                <div class="product-item-info">
+                    <div class="product-item-name">双层wb抗体孵育盒</div>
+                    <div class="product-item-spec">双色 定制款·</div>
+                </div>
+            </div>
+            
+            <div class="product-item" style="background-image: url('images/product3.jpg');" onclick="window.location.href='product-detail.html?id=3'">
+                <div class="product-item-info">
+                    <div class="product-item-name">双层wb荧光抗体孵育盒</div>
+                    <div class="product-item-spec">双色 避光款（免锡纸）·</div>
+                </div>
+            </div>
+            
+            <div class="product-item" style="background-image: url('images/product4.jpg');" onclick="window.location.href='product-detail.html?id=4'">
+                <div class="product-item-info">
+                    <div class="product-item-name">新产品计划中</div>
+                    <div class="product-item-spec">发布时间待定·</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="slogan-section">
+        <p class="slogan-text">End of reel · Fin ·</p>
+    </section>
+    
+    <section class="slogan">
+        <div class="slogan-note">
+            <div class="note-hole left-1"></div>
+            <div class="note-hole left-2"></div>
+            <div class="note-hole left-3"></div>
+            <div class="note-hole right-1"></div>
+            <div class="note-hole right-2"></div>
+            <div class="note-hole right-3"></div>
+            
+            <h2>不只有实验 还有生活</h2>
+            <p class="slogan-subtitle">孵育盒用不上了，可以用来装饰品</p>
+            <button>支持我们</button>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-left">
+                <div class="footer-logo">MarkYeye<br>Culture</div>
+                <div class="footer-copyright">©2026 JIXINYUE</div>
+            </div>
+            <div class="footer-nav">
+                <div class="footer-nav-column">
+                    <span class="footer-nav-header">链接</span>
+                    <a href="index.html" class="footer-nav-link">主页</a>
+                    <a href="#" class="footer-nav-link">产品信息</a>
+                    <a href="company.html" class="footer-nav-link">公司</a>
+                </div>
+                <div class="footer-nav-column">
+                    <span class="footer-nav-header">可联系</span>
+                    <a href="#" class="footer-nav-link">抖音</a>
+                    <a href="#" class="footer-nav-link">小红书</a>
+                    <a href="#" class="footer-nav-link">拼多多</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        const logo = document.getElementById('nav-logo');
+        let lastScrollY = 0;
+        
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            const rotation = currentScrollY * 0.1;
+            logo.style.transform = `rotate(${rotation}deg)`;
+            lastScrollY = currentScrollY;
+        });
+        
+        function selectProduct(item) {
+            const allItems = document.querySelectorAll('.product-item');
+            allItems.forEach(i => i.classList.remove('selected'));
+            item.classList.add('selected');
+        }
+        
+        function updateNavigationPosition() {
+            const marquee = document.querySelector('.top-slogan');
+            const navContainer = document.querySelector('.nav-container');
+            
+            if (marquee && navContainer) {
+                const marqueeHeight = marquee.offsetHeight;
+                const baseWidth = 1280;
+                const currentWidth = window.innerWidth;
+                const scale = currentWidth / baseWidth;
+                
+                navContainer.style.top = `${marqueeHeight + 20 * scale}px`;
+            }
+        }
+        
+        function updateNavScale() {
+            const baseWidth = 1280;
+            const currentWidth = window.innerWidth;
+            const scale = currentWidth / baseWidth;
+            
+            const logo = document.querySelector('.logo');
+            if (logo) {
+                logo.style.width = `${50 * scale}px`;
+                logo.style.height = `${50 * scale}px`;
+            }
+            
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.style.fontSize = `${20 * scale}px`;
+                btn.style.padding = `${13.5 * scale}px ${24 * scale}px`;
+                btn.style.borderRadius = '997px';
+            });
+            
+            const navContainer = document.querySelector('.nav-container');
+            if (navContainer) {
+                navContainer.style.left = `${20 * scale}px`;
+                navContainer.style.right = `${20 * scale}px`;
+            }
+        }
+        
+        function updateFooterScale() {
+            const baseWidth = 1280;
+            const currentWidth = window.innerWidth;
+            const scale = currentWidth / baseWidth;
+            
+            const footerLogo = document.querySelector('.footer-logo');
+            if (footerLogo) {
+                footerLogo.style.fontSize = `${120 * scale}px`;
+            }
+            
+            const footerHeaders = document.querySelectorAll('.footer-nav-header');
+            footerHeaders.forEach(header => {
+                header.style.fontSize = `${24 * scale}px`;
+                header.style.padding = `${8 * scale}px ${20 * scale}px`;
+            });
+            
+            const footerLinks = document.querySelectorAll('.footer-nav-link');
+            footerLinks.forEach(link => {
+                link.style.fontSize = `${28 * scale}px`;
+            });
+            
+            const footerCopyright = document.querySelector('.footer-copyright');
+            if (footerCopyright) {
+                footerCopyright.style.fontSize = `${14 * scale}px`;
+            }
+        }
+        
+        window.addEventListener('load', () => {
+            updateNavScale();
+            updateNavigationPosition();
+            updateFooterScale();
+        });
+        window.addEventListener('resize', () => {
+            updateNavScale();
+            updateNavigationPosition();
+            updateFooterScale();
+        });
+    </script>
+</body>
+</html>
